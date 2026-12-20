@@ -35,9 +35,22 @@ label{display:block;color:#c8d4ee;font-size:13px;margin:15px 0 7px}input,textare
 <footer class="footer">PBMAI — PERKUMPULAN BADAN MARGA ASTRONOMI INDONESIA<br><br>PORTAL DEMO • ANTARMUKA PROTOTIPE</footer>
 </main>
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">Tutup ✕</button><div id="modalContent"></div></div></div>
+<audio id="bgMusic" loop preload="auto"><source src="pbmai_sound.mp4" type="audio/mp4"></audio>
 <script>
 const overlay=document.getElementById('overlay'),content=document.getElementById('modalContent');
-function enterPortal(){const intro=document.getElementById('intro');intro.classList.add('exit');setTimeout(()=>intro.classList.add('hidden'),900)}
+function enterPortal(){
+  const intro=document.getElementById('intro');
+  intro.classList.add('exit');
+  const music=document.getElementById('bgMusic');
+  if(music){
+    music.volume=0.45;
+    const playAttempt=music.play();
+    if(playAttempt && typeof playAttempt.catch==='function'){
+      playAttempt.catch(()=>{});
+    }
+  }
+  setTimeout(()=>intro.classList.add('hidden'),900);
+}
 function show(title,body){content.innerHTML='<h2>'+title+'</h2>'+body;overlay.style.display='flex'}
 function closeModal(){overlay.style.display='none'}
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>openCard(c.dataset.key)));
